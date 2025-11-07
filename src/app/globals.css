@@ -1,0 +1,238 @@
+/* Updated: 2025-10-01T08:47:14.977Z */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #FAF9F7;
+  --color-foreground: #2C3E50;
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2C3E50;
+
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2C3E50;
+
+  --color-primary: #1E3A5F;
+  --color-primary-foreground: #FFFFFF;
+
+  --color-secondary: #1B4B5A;
+  --color-secondary-foreground: #FFFFFF;
+
+  --color-muted: #F5F5F5; /* Placeholder, adjust if needed */
+  --color-muted-foreground: #737373; /* Placeholder, adjust if needed */
+
+  --color-accent: #FFD700;
+  --color-accent-foreground: #1E3A5F;
+
+  --color-destructive: #ef4444; /* Placeholder, adjust if needed */
+  --color-destructive-foreground: #fafafa; /* Placeholder, adjust if needed */
+
+  --color-border: #E5E5E5; /* Placeholder, adjust if needed */
+  --color-input: #E5E5E5; /* Placeholder, adjust if needed */
+  --color-ring: #1E3A5F;
+
+  --color-chart-1: #e67e22; /* Placeholder, adjust if needed */
+  --color-chart-2: #2d8659; /* Placeholder, adjust if needed */
+  --color-chart-3: #1e3a5f; /* Placeholder, adjust if needed */
+  --color-chart-4: #f1c40f; /* Placeholder, adjust if needed */
+  --color-chart-5: #e74c3c; /* Placeholder, adjust if needed */
+
+  --color-sidebar: #f7f7f7; /* Placeholder, adjust if needed */
+  --color-sidebar-foreground: #404040; /* Placeholder, adjust if needed */
+  --color-sidebar-primary: #1a1a1a; /* Placeholder, adjust if needed */
+  --color-sidebar-primary-foreground: #fafafa; /* Placeholder, adjust if needed */
+  --color-sidebar-accent: #f0f0f0; /* Placeholder, adjust if needed */
+  --color-sidebar-accent-foreground: #1a1a1a; /* Placeholder, adjust if needed */
+  --color-sidebar-border: #d4d4d8; /* Placeholder, adjust if needed */
+  --color-sidebar-ring: #3b82f6; /* Placeholder, adjust if needed */
+
+  --radius-lg: 1.5rem; /* 24px */
+  --radius-md: 2rem; /* 32px */
+  --radius-sm: 1rem; /* 16px */
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Golden Specific Colors */
+  --color-primary-blue: #1E3A5F;
+  --color-teal-dark: #1B4B5A;
+  --color-cloud-pink: #F4A6CD;
+  --color-cloud-blue: #87CEEB;
+  --color-accent-yellow: #FFD700;
+  --color-accent-turquoise: #40E0D0;
+  --color-accent-purple: #B19CD9;
+  --color-text-dark: #2C3E50;
+  --color-background-light: #FAF9F7;
+  --color-white: #FFFFFF;
+
+  /* Golden Specific Typography */
+  --font-primary: "Inter", sans-serif;
+  --font-h1: var(--font-primary);
+  --font-h2: var(--font-primary);
+  --font-h3: var(--font-primary);
+  --font-body-large: var(--font-primary);
+  --font-body-regular: var(--font-primary);
+  --font-button: var(--font-primary);
+  --font-navigation: var(--font-primary);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e5e5;
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-primary);
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background-light);
+    --foreground: var(--color-text-dark);
+    --card: var(--color-white);
+    --card-foreground: var(--color-text-dark);
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-text-dark);
+    --primary: var(--color-primary-blue);
+    --primary-foreground: var(--color-white);
+    --secondary: var(--color-teal-dark);
+    --secondary-foreground: var(--color-white);
+    --muted: var(--color-background-light); /* Using background light as muted */
+    --muted-foreground: var(--color-text-dark); /* Using text dark as muted foreground */
+    --accent: var(--color-accent-yellow);
+    --accent-foreground: var(--color-primary-blue);
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: var(--color-primary-blue);
+    --chart-1: #e67e22;
+    --chart-2: #2d8659;
+    --chart-3: #1e3a5f;
+    --chart-4: #f1c40f;
+    --chart-5: #e74c3c;
+    --radius: var(--radius-lg);
+    --sidebar-background: #f7f7f7;
+    --sidebar-foreground: #404040;
+    --sidebar-primary: #1a1a1a;
+    --sidebar-primary-foreground: #fafafa;
+    --sidebar-accent: #f0f0f0;
+    --sidebar-accent-foreground: #1a1a1a;
+    --sidebar-border: #d4d4d8;
+    --sidebar-ring: #3b82f6;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-primary);
+  }
+
+  h1 {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--color-primary-blue);
+    font-family: var(--font-h1);
+  }
+
+  h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primary-blue);
+    font-family: var(--font-h2);
+  }
+
+  h3 {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-primary-blue);
+    font-family: var(--font-h3);
+  }
+
+  .text-body-large {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    font-family: var(--font-body-large);
+  }
+
+  .text-body-regular {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-dark);
+    font-family: var(--font-body-regular);
+  }
+
+  .text-button {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-white); /* Or var(--color-primary-blue) depending on context */
+    font-family: var(--font-button);
+  }
+
+  .text-navigation {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-primary-blue);
+    font-family: var(--font-navigation);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
