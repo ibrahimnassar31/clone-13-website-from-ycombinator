@@ -13,7 +13,7 @@ const CurvedText = ({ text }: { text: string }) => {
         <text
           className="fill-primary"
           style={{
-            fontSize: '34px',
+            fontSize: '28px',
             fontFamily: 'var(--font-primary, sans-serif)',
             fontWeight: 700,
             letterSpacing: '0.05em',
